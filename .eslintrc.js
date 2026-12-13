@@ -1,5 +1,6 @@
 module.exports = {
   root: true,
+  ignorePatterns: ['functions/'],
   env: {
     node: true
   },

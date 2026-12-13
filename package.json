@@ -15,7 +15,8 @@
     "build-prod": "ionic cap build android --c production --env.prod",
     "apk": "powershell -ExecutionPolicy Bypass -File ./build-apk.ps1",
     "apk:release": "powershell -ExecutionPolicy Bypass -File ./build-apk.ps1 -Release",
-    "deploy:hosting": "powershell -ExecutionPolicy Bypass -File ./deploy-firebase.ps1"
+    "deploy:hosting": "powershell -ExecutionPolicy Bypass -File ./deploy-firebase.ps1",
+    "deploy:mcp": "powershell -ExecutionPolicy Bypass -File ./deploy-mcp.ps1"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.2",
