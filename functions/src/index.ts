@@ -19,6 +19,12 @@ export const mcp = onRequest(
         region: "us-central1", // next to Firestore (nam5)
         secrets: [MCP_JWT_SECRET],
         maxInstances: 3,       // personal app: caps cost if something goes wrong
+        // Public. Stated explicitly so every deploy switches the server back on
+        // after budgetGuard has made it internal-only.
+        ingressSettings: "ALLOW_ALL",
     },
     app
 );
+
+/** Cost kill switch: turns `mcp` off when the monthly budget is reached. */
+export { budgetGuard } from "./budgetGuard.js";

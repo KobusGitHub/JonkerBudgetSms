@@ -1,4 +1,5 @@
-# Deploys ONLY the MCP server Cloud Function ("mcp"). Firebase Hosting is never touched.
+# Deploys ONLY the MCP server Cloud Functions ("mcp" and its cost kill switch "budgetGuard").
+# Firebase Hosting is never touched. Deploying also switches "mcp" back on if budgetGuard turned it off.
 # Usage:  powershell -ExecutionPolicy Bypass -File ./deploy-mcp.ps1
 param([switch]$BuildOnly)
 
@@ -21,7 +22,7 @@ if ($BuildOnly) {
 }
 
 Write-Host 'Deploying MCP function to Firebase (jonkerbudget)...'
-pnpm exec firebase deploy --only functions:mcp --project jonkerbudget --non-interactive
+pnpm exec firebase deploy --only functions:mcp,functions:budgetGuard --project jonkerbudget --non-interactive
 if ($LASTEXITCODE -ne 0) { throw "Firebase deploy failed (exit code $LASTEXITCODE)" }
 
 Write-Host ''
